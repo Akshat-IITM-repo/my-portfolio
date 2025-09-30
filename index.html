@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+      }
+      .blink {
+        animation: blink 1s step-end infinite;
+      }
+    </style>
+  </head>
+  <body class="bg-[#2b2d42] text-white min-h-screen font-sans">
+    <!-- Intro Section -->
+    <div class="mt-8 ml-12">
+      <h1 class="text-4xl font-bold text-[#e63946] max-w-[90%] mx-auto break-words">
+        <span class="underline bg-[#f1faee] text-[#1d3557] rounded-xl px-3 py-1" id="welcome-text"></span>
+        <span class="text-[#084fdb] blink">|</span>
+      </h1>
+    </div>
+
+    <div class="flex justify-end mr-8 mt-4">
+      <img src="pic.png" alt="Profile" class="w-[300px] h-[200px] rounded-xl shadow-lg transform transition-transform duration-500 hover:scale-105 hover:rotate-2" />
+    </div>
+
+    <!-- Main Content -->
+    <main class="w-[90%] max-w-4xl mx-auto mt-12 flex flex-col gap-8">
+      <!-- About Section -->
+      <section class="group relative bg-[#fb8b24] text-[#fff3b0] px-8 py-8 pl-32 rounded-2xl transition-all duration-700 hover:scale-105 hover:bg-[#ff003c] hover:text-[#fdf0d5] flex flex-wrap gap-6">
+        <h2 class="text-3xl absolute top-0 left-4 text-[#ec0936] underline underline-double transition-all duration-700 group-hover:rotate-[-90deg] group-hover:text-[#ffd166] transform origin-left group-hover:translate-x-[-30px] group-hover:translate-y-[40px]">About</h2>
+        <p class="text-lg transition-all duration-700 transform group-hover:translate-x-2 group-hover:scale-105">
+          I'm a passionate developer who loves crafting visually appealing and responsive websites.
+        </p>
+      </section>
+
+      <!-- Skills Section -->
+      <section class="group relative bg-[#fb8b24] text-[#fff3b0] px-8 py-8 pl-32 rounded-2xl transition-all duration-700 hover:scale-105 hover:bg-[#ff003c] hover:text-[#fdf0d5] flex flex-wrap gap-6">
+        <h2 class="text-3xl absolute top-0 left-4 text-[#ec0936] underline underline-double transition-all duration-700 group-hover:rotate-[-90deg] group-hover:text-[#ffd166] transform origin-left group-hover:translate-x-[-30px] group-hover:translate-y-[40px]">Skills</h2>
+        <ul class="space-y-1 text-lg transition-all duration-700 transform group-hover:translate-x-2 group-hover:scale-105">
+          <li><span class="text-[#ffd166]">-</span> HTML, CSS, JavaScript</li>
+          <li><span class="text-[#ffd166]">-</span> React, Tailwind CSS</li>
+          <li><span class="text-[#ffd166]">-</span> Python, SQL</li>
+        </ul>
+      </section>
+
+      <!-- Projects Section -->
+      <section class="group relative bg-[#fb8b24] text-[#fff3b0] px-8 py-8 pl-32 rounded-2xl transition-all duration-700 hover:scale-105 hover:bg-[#ff003c] hover:text-[#fdf0d5] flex flex-wrap gap-6">
+        <h2 class="text-3xl absolute top-0 left-4 text-[#ec0936] underline underline-double transition-all duration-700 group-hover:rotate-[-90deg] group-hover:text-[#ffd166] transform origin-left group-hover:translate-x-[-30px] group-hover:translate-y-[40px]">Projects</h2>
+        <p class="text-lg transition-all duration-700 transform group-hover:translate-x-2 group-hover:scale-105">
+          Developed projects like Tic Tac Toe, Sudoku Solver, and a task manager using modern frontend tech.
+        </p>
+      </section>
+
+      <section class="group relative bg-[#fb8b24] text-[#fff3b0] px-8 py-8 pl-32 rounded-2xl transition-all duration-700 hover:scale-105 hover:bg-[#ff003c] hover:text-[#fdf0d5] flex flex-wrap gap-6">
+        <h2 class="text-3xl absolute top-0 left-4 text-[#ec0936] underline underline-double transition-all duration-700 group-hover:rotate-[-90deg] group-hover:text-[#ffd166] transform origin-left group-hover:translate-x-[-30px] group-hover:translate-y-[40px]">Contacts</h2>
+        <p class="text-lg transition-all duration-700 transform group-hover:translate-x-2 group-hover:scale-105">
+          E-mail : <!--email_off-->24f1001736@ds.study.iitm.ac.in<!--/email_off-->
+        </p>
+        
+        <p class="text-lg transition-all duration-700 transform group-hover:translate-x-2 group-hover:scale-105">
+          LinkedIn : <a href="https://www.linkedin.com/in/akshat-agarwal-30500a292/" target="_blank">Click Me</a> 
+        </p>
+        <p class="text-lg transition-all duration-700 transform group-hover:translate-x-2 group-hover:scale-105">
+          GitHub : <a href="https://github.com/Akshat-IITM-repo" target="_blank">Click Me</a> 
+        </p>
+      </section>
+    </main>
+
+    <!-- Script for typing effect -->
+    <script>
+      const text = "Welcome to My Portfolio";
+      const welcomeText = document.getElementById("welcome-text");
+      let i = 0;
+
+      function typeWriter() {
+        if (i < text.length) {
+          welcomeText.innerHTML += text.charAt(i);
+          i++;
+          setTimeout(typeWriter, 100);
+        } else {
+          welcomeText.innerHTML = "";
+          i = 0;
+          setTimeout(typeWriter, 500);
+        }
+      }
+
+      typeWriter();
+    </script>
+  </body>
+</html>
